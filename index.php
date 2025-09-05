@@ -1,12 +1,17 @@
 <?php
     session_start();
+
+    //connexion
     require "config/connexion.php";
+
+    //tableau de clé pour router
     $tabMenu = [
         "home" => "home.php",
         "presentation" => "presentation.php",
         "contact" => "contact.php"
     ];
 
+    //router
     if(isset($_GET['action'])){
         if(array_key_exists($_GET['action'], $tabMenu)){
             $menu = $tabMenu[$_GET['action']];
